@@ -1,0 +1,64 @@
+body{
+    margin:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#ff4d6d,#7b2cbf);
+    overflow:hidden;
+    font-family:cursive;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    color:white;
+    font-size:55px;
+    text-shadow:0 0 15px hotpink,0 0 30px red;
+    animation:glow 2s infinite alternate;
+}
+
+.heart{
+    width:120px;
+    height:120px;
+    background:red;
+    margin:30px auto;
+    transform:rotate(-45deg);
+    animation:beat 1s infinite;
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    width:120px;
+    height:120px;
+    background:red;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-60px;
+    left:0;
+}
+
+.heart::after{
+    left:60px;
+    top:0;
+}
+
+@keyframes beat{
+    0%{transform:rotate(-45deg) scale(1);}
+    50%{transform:rotate(-45deg) scale(1.2);}
+    100%{transform:rotate(-45deg) scale(1);}
+}
+
+@keyframes glow{
+    from{opacity:.8;}
+    to{
+        opacity:1;
+        text-shadow:0 0 25px pink,0 0 50px red;
+    }
+}
